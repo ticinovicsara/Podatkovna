@@ -12,7 +12,16 @@ uspješnost modela na ispitanicima koje model nije vidio tijekom treniranja.
 (DOI: 10.13026/C2X676, licenca Open Data Commons Attribution v1.0).
 Koristi se studija _Sleep Cassette_ (zdravi ispitanici, 25–101 godina, dvije noći po ispitaniku).
 
-Podaci se **ne nalaze u repozitoriju**. Notebook ih automatski preuzima u `data/raw/` pri prvom pokretanju.
+Podaci se **ne nalaze u repozitoriju**. Najbrže ih je preuzeti s AWS S3 (javno, bez prijave), iz glavne mape repozitorija:
+
+```bash
+pip install awscli
+# prvih 20 ispitanika SC studije (00-19); za sve ispitanike izbaciti --exclude/--include
+aws s3 sync --no-sign-request s3://physionet-open/sleep-edfx/1.0.0/sleep-cassette/ data/raw/sleep-cassette/ --exclude "*" --include "SC400*" --include "SC401*"
+aws s3 cp --no-sign-request s3://physionet-open/sleep-edfx/1.0.0/SC-subjects.xls data/raw/
+```
+
+Ako lokalnih datoteka nema, notebook ih sam preuzima pomoću MNE-a (sporije).
 
 > B. Kemp, A. H. Zwinderman, B. Tuk, H. A. C. Kamphuisen, J. J. L. Oberyé, _Analysis of a sleep-dependent
 > neuronal feedback loop: the slow-wave microcontinuity of the EEG_, IEEE-BME 47(9):1185–1194, 2000.
