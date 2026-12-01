@@ -1,0 +1,15 @@
+# Podaci (preuzimaju se automatski iz notebooka, prevelike su za GitHub)
+data/
+mne_data/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

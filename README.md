@@ -1,0 +1,52 @@
+# Automatska klasifikacija faza spavanja iz EEG signala
+
+Projekt iz kolegija **Uvod u podatkovnu znanost** (FESB, Sveučilište u Splitu).
+
+Cilj je klasificirati svaku 30-sekundnu epohu polisomnografske snimke u jednu od pet faza spavanja
+(W, N1, N2, N3, REM) na temelju dva EEG kanala (Fpz-Cz, Pz-Oz) i jednog EOG kanala, te procijeniti
+uspješnost modela na ispitanicima koje model nije vidio tijekom treniranja.
+
+## Skup podataka
+
+**Sleep-EDF Database Expanded v1.0.0**, PhysioNet: https://physionet.org/content/sleep-edfx/1.0.0/
+(DOI: 10.13026/C2X676, licenca Open Data Commons Attribution v1.0).
+Koristi se studija *Sleep Cassette* (zdravi ispitanici, 25–101 godina, dvije noći po ispitaniku).
+
+Podaci se **ne nalaze u repozitoriju**. Notebook ih automatski preuzima u `data/raw/` pri prvom pokretanju.
+
+> B. Kemp, A. H. Zwinderman, B. Tuk, H. A. C. Kamphuisen, J. J. L. Oberyé, *Analysis of a sleep-dependent
+> neuronal feedback loop: the slow-wave microcontinuity of the EEG*, IEEE-BME 47(9):1185–1194, 2000.
+
+## Struktura repozitorija
+
+```
+notebooks/
+  01_definicija_problema_i_EDA.ipynb   # Faza 1
+data/            # (ignorirano) sirovi i obrađeni podaci
+figures/         # grafovi spremljeni iz notebooka
+requirements.txt
+```
+
+## Faze projekta
+
+- [x] 1. Definicija problema i eksploratorna analiza podataka (EDA)
+- [ ] 2. Predobrada podataka
+- [ ] 3. Inženjerstvo značajki
+- [ ] 4. Modeliranje
+- [ ] 5. Evaluacija
+- [ ] 6. Interpretacija rezultata i zaključak
+
+## Pokretanje
+
+```bash
+pip install -r requirements.txt
+cd notebooks
+jupyter notebook 01_definicija_problema_i_EDA.ipynb
+```
+
+Broj ispitanika postavlja se parametrom `N_SUBJECTS` u notebooku (zadano 20; za konačne rezultate svih 78).
+
+## Članovi grupe
+
+- Ime Prezime
+- Ime Prezime
