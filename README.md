@@ -10,12 +10,12 @@ uspješnost modela na ispitanicima koje model nije vidio tijekom treniranja.
 
 **Sleep-EDF Database Expanded v1.0.0**, PhysioNet: https://physionet.org/content/sleep-edfx/1.0.0/
 (DOI: 10.13026/C2X676, licenca Open Data Commons Attribution v1.0).
-Koristi se studija *Sleep Cassette* (zdravi ispitanici, 25–101 godina, dvije noći po ispitaniku).
+Koristi se studija _Sleep Cassette_ (zdravi ispitanici, 25–101 godina, dvije noći po ispitaniku).
 
 Podaci se **ne nalaze u repozitoriju**. Notebook ih automatski preuzima u `data/raw/` pri prvom pokretanju.
 
-> B. Kemp, A. H. Zwinderman, B. Tuk, H. A. C. Kamphuisen, J. J. L. Oberyé, *Analysis of a sleep-dependent
-> neuronal feedback loop: the slow-wave microcontinuity of the EEG*, IEEE-BME 47(9):1185–1194, 2000.
+> B. Kemp, A. H. Zwinderman, B. Tuk, H. A. C. Kamphuisen, J. J. L. Oberyé, _Analysis of a sleep-dependent
+> neuronal feedback loop: the slow-wave microcontinuity of the EEG_, IEEE-BME 47(9):1185–1194, 2000.
 
 ## Struktura repozitorija
 
@@ -48,5 +48,5 @@ Broj ispitanika postavlja se parametrom `N_SUBJECTS` u notebooku (zadano 20; za 
 
 ## Članovi grupe
 
-- Ime Prezime
-- Ime Prezime
+- Antonija Kežić
+- Petra Medvidović
