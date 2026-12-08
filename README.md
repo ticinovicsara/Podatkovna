@@ -23,6 +23,7 @@ aws s3 cp --no-sign-request s3://physionet-open/sleep-edfx/1.0.0/SC-subjects.xls
 `aws s3 sync` je idempotentan — ako prekine (mrežna greška), samo ponovno pokrenite istu naredbu, nastavit će gdje je stala.
 
 Za brzi test s malo ispitanika (ne za konačne rezultate), dodajte filter na prvu naredbu, npr. samo ispitanik 00 i 01:
+
 ```bash
 aws s3 sync --no-sign-request s3://physionet-open/sleep-edfx/1.0.0/sleep-cassette/ data/raw/sleep-cassette/ --exclude "*" --include "SC400*" --include "SC401*"
 ```
@@ -46,8 +47,8 @@ requirements.txt
 ## Faze projekta
 
 - [x] 1. Definicija problema i eksploratorna analiza podataka (EDA)
-- [ ] 2. Predobrada podataka
-- [ ] 3. Inženjerstvo značajki
+- [x] 2. Predobrada podataka
+- [x] 3. Inženjerstvo značajki
 - [ ] 4. Modeliranje
 - [ ] 5. Evaluacija
 - [ ] 6. Interpretacija rezultata i zaključak
@@ -78,7 +79,7 @@ Broj ispitanika postavlja se parametrom `N_SUBJECTS` u notebooku (zadano 78 = sv
 ## Rješavanje čestih problema
 
 **`python`/`py` nije pronađena, ili otvara Microsoft Store (Windows):**
-Windows ima svoju lažnu prečicu koja presreće `python` naredbu. `Win` → *Manage App Execution Aliases* →
+Windows ima svoju lažnu prečicu koja presreće `python` naredbu. `Win` → _Manage App Execution Aliases_ →
 isključite `python.exe`/`python3.exe` pod "App Installer". Ako i dalje ne radi, Python vjerojatno
 nije dodan u PATH pri instalaciji — ručno dodajte mapu instalacije (i njenu `Scripts\` podmapu) u
 System Properties → Environment Variables → `Path`, pa **potpuno zatvorite i ponovno otvorite**
@@ -87,11 +88,13 @@ VS Code/terminal (ne samo novi tab — program nasljeđuje PATH samo pri pokreta
 **VS Code: `pip install` prošao, ali notebook javlja `ModuleNotFoundError`:**
 Terminal i Jupyter kernel koriste različite Python instalacije. U notebooku provjerite koji kernel
 stvarno koristite i instalirajte direktno u njega:
+
 ```python
 import sys
 print(sys.executable)          # koja instalacija
 !{sys.executable} -m pip install -r ../requirements.txt
 ```
+
 Zatim restartajte kernel. Čišće rješenje: u VS Code-u "Select Kernel" → odaberite baš
 `.venv\Scripts\python.exe` ovog projekta, ne globalni Python.
 
