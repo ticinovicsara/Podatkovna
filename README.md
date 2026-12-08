@@ -31,6 +31,7 @@ Ako lokalnih datoteka nema, notebook ih sam preuzima pomoću MNE-a (sporije).
 ```
 notebooks/
   01_definicija_problema_i_EDA.ipynb   # Faza 1
+  02_predobrada_podataka.ipynb         # Faza 2
 data/            # (ignorirano) sirovi i obrađeni podaci
 figures/         # grafovi spremljeni iz notebooka
 requirements.txt
@@ -46,6 +47,19 @@ requirements.txt
 - [ ] 6. Interpretacija rezultata i zaključak
 
 ## Pokretanje
+
+Virtualno okruženje (`.venv`) već postoji u korijenu repozitorija. Aktivacija (Windows):
+
+```powershell
+# PowerShell
+.venv\Scripts\Activate.ps1
+
+# ili cmd.exe
+.venv\Scripts\activate.bat
+```
+
+Ako `.venv` ne postoji (npr. na novom računalu), prvo ga stvorite s `python -m venv .venv` pa aktivirajte kao gore.
+Deaktivacija: `deactivate`.
 
 ```bash
 pip install -r requirements.txt
